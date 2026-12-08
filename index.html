@@ -133,11 +133,12 @@ button { font: inherit; color: inherit; }
 .dores { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e3); }
 .dor { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--e4); align-items: center; padding: var(--e5); border-radius: var(--r-card); background: var(--branco); box-shadow: var(--anel), var(--sombra);
   font: 700 var(--f-t4)/1.35 var(--texto); letter-spacing: -.02em; opacity: .45; transform: translateX(24px); transition: opacity var(--mov-entrada), transform var(--mov-entrada); }
-.dor i { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--borda-2); display: grid; place-items: center; transition: background-color var(--mov-rapido), border-color var(--mov-rapido); }
-.dor i svg { width: 16px; height: 16px; color: var(--branco); transform: scale(0); transition: transform var(--mov-rapido); }
+/* ícone de cada dor: contorno cinza embaixo e a versão laranja por cima, que se revela de baixo para cima quando o item marca */
+.dor i { position: relative; width: 36px; height: 36px; color: var(--borda-2); }
+.dor i svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dor i .cheio { position: absolute; inset: 0; -webkit-clip-path: inset(100% 0 0 0); clip-path: inset(100% 0 0 0); transition: -webkit-clip-path var(--mov-entrada), clip-path var(--mov-entrada); }
 .dor.sim { opacity: 1; transform: none; }
-.dor.sim i { background: var(--laranja); border-color: var(--laranja); }
-.dor.sim i svg { transform: scale(1); }
+.dor.sim i .cheio { -webkit-clip-path: inset(0); clip-path: inset(0); }
 
 /* ------------------------------------------------ 3. oferta: número + calculadora no notebook + bônus */
 .oferta { border-radius: var(--r-painel); margin: 0 var(--e3); overflow: hidden;
@@ -450,8 +451,8 @@ button { font: inherit; color: inherit; }
   .chip.c2 { top: auto; bottom: 4%; right: 0; }
   .hero .lead { font-size: var(--f-corpo); }
   .form-card { padding: var(--e4); }
-  .dor { padding: var(--e4); grid-template-columns: 24px minmax(0,1fr); gap: var(--e3); }
-  .dor i { width: 24px; height: 24px; } .dor i svg { width: 12px; height: 12px; }
+  .dor { padding: var(--e4); grid-template-columns: 28px minmax(0,1fr); gap: var(--e3); }
+  .dor i { width: 28px; height: 28px; }
   .bonus { grid-template-columns: 1fr; }
   .bonus-item { grid-template-columns: 1fr; gap: var(--e2); }
   .calc-corpo { padding: var(--e4); }
@@ -582,10 +583,10 @@ button { font: inherit; color: inherit; }
       <a class="btn" href="#formulario">Preciso migrar para a Voomp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <ul class="dores" id="dores">
-      <li class="dor"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>As taxas estão comendo parte importante do seu lucro?</li>
-      <li class="dor"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Você não sabe para quem recorrer quando algo trava no meio de um lançamento?</li>
-      <li class="dor"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Sua plataforma atual te limita em upsell, área de membros ou automações?</li>
-      <li class="dor"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Você já pensou em oferecer um curso de extensão ou pós-graduação com reconhecimento oficial, mas não sabe por onde começar?</li>
+      <li class="dor"><i><svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9.5"/><path d="M8.8 15.2l6.4-6.4"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg><span class="cheio"><svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="#F58220"><g fill="#F58220"><circle cx="12" cy="12" r="9.5"/></g><g fill="none"></g><g fill="none" stroke="#fff"><path d="M8.8 15.2l6.4-6.4"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></g></svg></span></i>As taxas estão comendo parte importante do seu lucro?</li>
+      <li class="dor"><i><svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" fill="none" stroke="currentColor"><path d="M3.5 13.5h3.5v5.5H5.5a2 2 0 0 1-2-2z"/><path d="M20.5 13.5H17v5.5h1.5a2 2 0 0 0 2-2z"/><path d="M3.5 13.5V12a8.5 8.5 0 0 1 17 0v1.5"/><path d="M20.5 17v1a3.5 3.5 0 0 1-3.5 3.5h-3.5"/></svg><span class="cheio"><svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="#F58220"><g fill="#F58220"><path d="M3.5 13.5h3.5v5.5H5.5a2 2 0 0 1-2-2z"/><path d="M20.5 13.5H17v5.5h1.5a2 2 0 0 0 2-2z"/></g><g fill="none"><path d="M3.5 13.5V12a8.5 8.5 0 0 1 17 0v1.5"/><path d="M20.5 17v1a3.5 3.5 0 0 1-3.5 3.5h-3.5"/></g><g fill="none" stroke="#fff"></g></svg></span></i>Você não sabe para quem recorrer quando algo trava no meio de um lançamento?</li>
+      <li class="dor"><i><svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" fill="none" stroke="currentColor"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 14.8v2.4"/></svg><span class="cheio"><svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="#F58220"><g fill="#F58220"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/></g><g fill="none"><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></g><g fill="none" stroke="#fff"><path d="M12 14.8v2.4"/></g></svg></span></i>Sua plataforma atual te limita em upsell, área de membros ou automações?</li>
+      <li class="dor"><i><svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" fill="none" stroke="currentColor"><path d="M6 11.5v4.8c0 1.6 2.7 3.2 6 3.2s6-1.6 6-3.2v-4.8"/><path d="M1.8 9L12 4l10.2 5L12 14z"/><path d="M22.2 9v5.5"/></svg><span class="cheio"><svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="#F58220"><g fill="#F58220"><path d="M6 11.5v4.8c0 1.6 2.7 3.2 6 3.2s6-1.6 6-3.2v-4.8"/><path d="M1.8 9L12 4l10.2 5L12 14z"/></g><g fill="none"><path d="M22.2 9v5.5"/></g><g fill="none" stroke="#fff"></g></svg></span></i>Você já pensou em oferecer um curso de extensão ou pós-graduação com reconhecimento oficial, mas não sabe por onde começar?</li>
     </ul>
   </div>
 </section>
